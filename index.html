@@ -38,12 +38,17 @@ header{position:sticky;top:0;z-index:20;background:rgba(5,20,24,.72);backdrop-fi
 .nav-links a:hover{color:var(--lime)}
 .nav-links a:hover:after{right:0;left:0}
 .nav-actions{display:flex;align-items:center;gap:9px}
+.nav-order{display:flex;align-items:center;gap:9px;color:#f6f6ef;font-size:11px;font-weight:800;letter-spacing:.02em;transition:color .2s}
+.nav-order span{display:grid;width:20px;height:20px;place-items:center;border:1px solid #eff31475;border-radius:50%;color:var(--lime);font-size:12px;transition:transform .2s,background .2s}
+.nav-order:hover{color:var(--lime)}
+.nav-order:hover span{transform:translateY(2px);background:#eff31416}
 .icon-btn,.bag-btn{border:0;cursor:pointer}
 .icon-btn{display:grid;width:38px;height:38px;place-items:center;border-radius:50%;background:transparent;color:#e8efeb}
 .icon-btn:hover{background:#ffffff12;color:var(--lime)}
-.bag-btn{display:flex;height:44px;align-items:center;gap:9px;padding:0 16px;border-radius:99px;background:var(--lime);color:#09272d;font-size:12px;font-weight:900;box-shadow:0 6px 20px #eff31426;transition:transform .2s,box-shadow .2s}
-.bag-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #eff31442}
-.bag-count{display:grid;width:22px;height:22px;place-items:center;border-radius:50%;background:#08232a;color:var(--lime);font-size:11px;font-weight:900}
+.bag-btn{position:relative;display:grid;width:40px;height:40px;place-items:center;border:1px solid #eff31460;border-radius:50%;background:#eff3140b;color:var(--lime);transition:transform .2s,background .2s,border-color .2s}
+.bag-btn:hover{transform:translateY(-2px);border-color:var(--lime);background:#eff3141a}
+.bag-label{display:none}
+.bag-count{position:absolute;top:-4px;right:-4px;display:grid;width:17px;height:17px;place-items:center;border:2px solid #081c21;border-radius:50%;background:var(--lime);color:#09272d;font-size:8px;font-weight:900}
 .mobile-menu{display:none}
 section{scroll-margin-top:100px}
 .hero{position:relative;isolation:isolate;min-height:min(790px,calc(100svh - 110px));overflow:hidden;background:#07191e}
@@ -83,6 +88,12 @@ section{scroll-margin-top:100px}
 .benefit-icon{display:grid;width:42px;height:42px;flex:0 0 42px;place-items:center;border:1px solid #eff31425;border-radius:14px;background:#eff31413;color:var(--lime);font-size:19px}
 .benefit strong{display:block;color:#f6f7f0;font-size:12px;font-weight:800}
 .benefit small{display:block;margin-top:3px;color:#bfcdca;font-size:10px}
+.about{padding-top:88px}
+.about-grid{grid-template-columns:1.02fr .98fr;gap:82px}
+.about-image{height:440px;border-radius:8px 24px 8px 24px}
+.about-image:before{position:absolute;z-index:1;top:19px;left:19px;width:78px;height:78px;border:1px solid #eff31488;border-radius:50%;content:"🐾";display:grid;place-items:center;background:#07191e9a;color:var(--lime);font-size:25px;backdrop-filter:blur(12px)}
+.about-copy h2{max-width:500px}
+.about-copy p{max-width:480px}
 .section{padding:96px 0;background:var(--paper)}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
 .section-kicker{color:var(--orange);font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
@@ -194,10 +205,18 @@ footer{padding:44px 0 24px;border-top:1px solid #eff3142e;background:#041316}
 .drawer-foot .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .toast{position:fixed;z-index:60;bottom:28px;left:50%;padding:12px 18px;border-radius:12px;background:var(--lime);box-shadow:var(--shadow);color:#09272d;font-size:12px;font-weight:900;opacity:0;pointer-events:none;transform:translate(-50%,20px);transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.closing-cta{position:relative;isolation:isolate;overflow:hidden;padding:90px 0;border-top:1px solid #eff31425;background:radial-gradient(ellipse at 78% 50%,#06a1cb2b,transparent 32%),linear-gradient(110deg,#041316,#0a272d 68%,#082129)}
+.closing-cta:before,.closing-cta:after{position:absolute;z-index:-1;width:420px;height:420px;border:1px solid #eff3141c;border-radius:50%;content:"";pointer-events:none}
+.closing-cta:before{top:-300px;right:-110px}.closing-cta:after{top:-260px;right:-70px}
+.closing-cta-content{position:relative;z-index:1}
+.closing-cta .section-kicker{color:var(--lime)}
+.closing-cta h2{margin:12px 0 24px;color:#f7f6ed;font:800 clamp(40px,6vw,70px)/.98 "DM Sans",sans-serif;letter-spacing:-.075em}
+.closing-cta-actions{display:flex;flex-wrap:wrap;gap:10px}
+.closing-cta-orbit{position:absolute;top:50%;right:max(9%,calc((100vw - 1320px)/2));display:grid;width:170px;height:170px;place-items:center;border:1px solid #eff31468;border-radius:50%;color:var(--lime);font-size:62px;transform:translateY(-50%);box-shadow:0 0 0 17px #eff31409,0 0 0 36px #eff31405;animation:badge-float 5s ease-in-out infinite}
 @keyframes hero-drift{from{transform:scale(1.02)}to{transform:scale(1.1)}}
 @keyframes badge-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
-@media(max-width:1000px){.brand{min-width:200px}.nav-links{gap:15px;font-size:11px}.hero-grid{padding-inline:30px}.hero-art{left:35%}.hero h1{font-size:clamp(55px,8vw,80px)}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.about-grid{gap:38px}}
-@media(max-width:760px){.wrap{width:min(100% - 32px,560px)}.wrap.nav{width:calc(100% - 24px);height:62px;margin:8px auto;padding:0 9px}.nav{gap:9px}.brand{min-width:0;gap:8px}.brand .logo-round{width:44px;height:44px;flex-basis:44px}.brand-copy strong{font-size:12px}.brand-copy small{margin-top:4px;font-size:7px;letter-spacing:.16em}.nav-links{display:none}.nav-actions{margin-left:auto;gap:4px}.bag-btn{width:43px;height:42px;justify-content:center;padding:0}.bag-btn .bag-label{display:none}.mobile-menu{display:grid;width:34px;height:38px;place-items:center;border:0;background:transparent;color:#e6efec}.notice{padding:9px 10px;font-size:9px;letter-spacing:.04em}.hero{min-height:700px}.hero-grid{width:100%;min-height:700px;padding:105px 22px 105px}.hero-grid>div:first-child{max-width:100%}.hero-art{inset:0;opacity:.9}.hero-photo img{object-position:61% center}.hero-photo:after{background:linear-gradient(90deg,#07191ef7 0%,#07191edf 32%,#07191e92 73%,#07191e50 100%),linear-gradient(0deg,#07191e 0%,transparent 62%)}.eyebrow{font-size:21px}.hero h1{max-width:430px;margin:21px 0 15px;font-size:clamp(49px,12vw,70px);line-height:.95}.hero-lede{max-width:370px;margin-bottom:22px;font-size:13px;line-height:1.7}.hero-buttons{gap:8px}.btn{min-height:46px;padding:0 15px;font-size:10px}.hero-foot{gap:8px;margin-top:17px;font-size:10px}.hero-sticker{top:14px;right:14px;width:73px;height:73px;font-size:8px}.hero-sticker span{font-size:18px}.hero-caption{display:none}.floating-note{position:absolute;right:0;bottom:28px;display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #eff3144d;border-radius:14px;background:#061c21e6;color:#fff;font-size:10px;backdrop-filter:blur(14px)}.floating-note b{display:grid;width:29px;height:29px;place-items:center;border-radius:10px;background:var(--lime);color:var(--teal);font-size:15px}.floating-note small{display:block;margin-top:2px;color:#d0ddda;font-size:9px}.benefit-grid{grid-template-columns:1fr;padding:7px 0}.benefit{padding:10px 3px;border-right:0;border-bottom:1px solid #ffffff1a}.benefit:first-child{padding-left:3px}.benefit:last-child{border-bottom:0}.benefit-icon{width:36px;height:36px;flex-basis:36px}.section{padding:66px 0}.section-head{align-items:flex-start;flex-direction:column;gap:11px;margin-bottom:21px}.section h2{font-size:35px}.section-head p{font-size:12px}.catalog-top{align-items:stretch;flex-direction:column;gap:8px;margin-top:20px}.search{max-width:none}.search input{height:44px}.filter{padding:9px 13px;font-size:10px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-image{height:150px}.product-body{padding:11px}.product-category{font-size:8px}.product h3{font-size:14px}.product p{min-height:44px;font-size:10px;line-height:1.45}.product-bottom{margin-top:10px;padding-top:10px;gap:5px}.price{font-size:9px}.price strong{font-size:12px}.add-btn{width:33px;height:33px;flex-basis:33px;font-size:18px}.catalog-note{font-size:10px}.delivery{padding-bottom:65px}.delivery-card{grid-template-columns:1fr;gap:19px;padding:27px 20px;border-radius:24px}.delivery h2{font-size:31px}.delivery p{font-size:12px}.delivery-point{padding:10px 11px;font-size:11px}.about{padding:66px 0}.about-grid{grid-template-columns:1fr;gap:26px}.about-image{height:300px}.about-copy h2{font-size:37px}.about-copy p{font-size:12px}.visit{padding:66px 0}.visit-grid{grid-template-columns:1fr;gap:13px}.visit-card{min-height:0;padding:23px}.visit-card h3{font-size:21px}.map-box{min-height:260px}.footer-top{align-items:flex-start;flex-direction:column;gap:18px}.footer-links{gap:13px 18px;font-size:10px}.footer-bottom{flex-direction:column;gap:7px}.whatsapp-float{right:12px;bottom:12px;width:48px;height:48px;justify-content:center;padding:0}.whatsapp-float span{display:none}.whatsapp-float svg{width:22px;height:22px}}
+@media(max-width:1000px){.brand{min-width:200px}.nav-links{gap:15px;font-size:11px}.hero-grid{padding-inline:30px}.hero-art{left:35%}.hero h1{font-size:clamp(55px,8vw,80px)}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.about-grid{gap:38px}.closing-cta-orbit{right:7%;width:135px;height:135px;font-size:48px}}
+@media(max-width:760px){.wrap{width:min(100% - 32px,560px)}.wrap.nav{width:calc(100% - 24px);height:62px;margin:8px auto;padding:0 9px}.nav{gap:9px}.brand{min-width:0;gap:8px}.brand .logo-round{width:44px;height:44px;flex-basis:44px}.brand-copy strong{font-size:12px}.brand-copy small{margin-top:4px;font-size:7px;letter-spacing:.16em}.nav-links{display:none}.nav-actions{margin-left:auto;gap:4px}.nav-order{display:none}.bag-btn{width:39px;height:39px;justify-content:center;padding:0}.mobile-menu{display:grid;width:34px;height:38px;place-items:center;border:0;background:transparent;color:#e6efec}.notice{padding:9px 10px;font-size:9px;letter-spacing:.04em}.hero{min-height:700px}.hero-grid{width:100%;min-height:700px;padding:105px 22px 105px}.hero-grid>div:first-child{max-width:100%}.hero-art{inset:0;opacity:.9}.hero-photo img{object-position:61% center}.hero-photo:after{background:linear-gradient(90deg,#07191ef7 0%,#07191edf 32%,#07191e92 73%,#07191e50 100%),linear-gradient(0deg,#07191e 0%,transparent 62%)}.eyebrow{font-size:21px}.hero h1{max-width:430px;margin:21px 0 15px;font-size:clamp(49px,12vw,70px);line-height:.95}.hero-lede{max-width:370px;margin-bottom:22px;font-size:13px;line-height:1.7}.hero-buttons{gap:8px}.btn{min-height:46px;padding:0 15px;font-size:10px}.hero-foot{gap:8px;margin-top:17px;font-size:10px}.hero-sticker{top:14px;right:14px;width:73px;height:73px;font-size:8px}.hero-sticker span{font-size:18px}.hero-caption{display:none}.floating-note{position:absolute;right:0;bottom:28px;display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #eff3144d;border-radius:14px;background:#061c21e6;color:#fff;font-size:10px;backdrop-filter:blur(14px)}.floating-note b{display:grid;width:29px;height:29px;place-items:center;border-radius:10px;background:var(--lime);color:var(--teal);font-size:15px}.floating-note small{display:block;margin-top:2px;color:#d0ddda;font-size:9px}.benefit-grid{grid-template-columns:1fr;padding:7px 0}.benefit{padding:10px 3px;border-right:0;border-bottom:1px solid #ffffff1a}.benefit:first-child{padding-left:3px}.benefit:last-child{border-bottom:0}.benefit-icon{width:36px;height:36px;flex-basis:36px}.section{padding:66px 0}.section-head{align-items:flex-start;flex-direction:column;gap:11px;margin-bottom:21px}.section h2{font-size:35px}.section-head p{font-size:12px}.catalog-top{align-items:stretch;flex-direction:column;gap:8px;margin-top:20px}.search{max-width:none}.search input{height:44px}.filter{padding:9px 13px;font-size:10px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-image{height:150px}.product-body{padding:11px}.product-category{font-size:8px}.product h3{font-size:14px}.product p{min-height:44px;font-size:10px;line-height:1.45}.product-bottom{margin-top:10px;padding-top:10px;gap:5px}.price{font-size:9px}.price strong{font-size:12px}.add-btn{width:33px;height:33px;flex-basis:33px;font-size:18px}.catalog-note{font-size:10px}.delivery{padding-bottom:65px}.delivery-card{grid-template-columns:1fr;gap:19px;padding:27px 20px;border-radius:24px}.delivery h2{font-size:31px}.delivery p{font-size:12px}.delivery-point{padding:10px 11px;font-size:11px}.about{padding:66px 0}.about-grid{grid-template-columns:1fr;gap:26px}.about-image{height:300px}.about-image:before{top:13px;left:13px;width:62px;height:62px;font-size:20px}.about-copy h2{font-size:37px}.about-copy p{font-size:12px}.visit{padding:66px 0}.visit-grid{grid-template-columns:1fr;gap:13px}.visit-card{min-height:0;padding:23px}.visit-card h3{font-size:21px}.map-box{min-height:260px}.closing-cta{padding:68px 0}.closing-cta h2{font-size:42px}.closing-cta-orbit{right:-30px;top:32%;width:100px;height:100px;font-size:35px;opacity:.65}.closing-cta-actions{max-width:260px}.footer-top{align-items:flex-start;flex-direction:column;gap:18px}.footer-links{gap:13px 18px;font-size:10px}.footer-bottom{flex-direction:column;gap:7px}.whatsapp-float{right:12px;bottom:12px;width:48px;height:48px;justify-content:center;padding:0}.whatsapp-float span{display:none}.whatsapp-float svg{width:22px;height:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
@@ -211,6 +230,7 @@ footer{padding:44px 0 24px;border-top:1px solid #eff3142e;background:#041316}
       </a>
       <nav class="nav-links" aria-label="Navegação principal"><a href="#catalogo">Catálogo</a><a href="#entrega">Entrega</a><a href="#sobre">Sobre a loja</a><a href="#visite">Como chegar</a></nav>
       <div class="nav-actions">
+        <a class="nav-order" href="#catalogo">Pedir agora <span>↓</span></a>
         <a class="icon-btn mobile-menu" href="#catalogo" aria-label="Ver catálogo" title="Ver catálogo">☰</a>
         <button class="bag-btn" id="openCart" type="button" aria-label="Abrir sacola"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18l-2 13H5L3 7Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><span class="bag-label">Minha sacola</span><span class="bag-count" id="bagCount">0</span></button>
       </div>
@@ -241,6 +261,13 @@ footer{padding:44px 0 24px;border-top:1px solid #eff3142e;background:#041316}
       <div class="benefit"><span class="benefit-icon">💚</span><span><strong>Atendimento de verdade</strong><small>Conte com a nossa equipe</small></span></div>
     </div></div>
 
+    <section class="about" id="sobre"><div class="wrap about-grid">
+      <div class="about-image"><img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=1000&q=85" alt="Pessoa cuidando com carinho de um cachorro" loading="lazy"><div class="about-tag">Cantinho dos Animais<small>Uma loja feita para quem ama pets</small></div></div>
+      <div class="about-copy"><span class="section-kicker">Mais que uma loja, um cantinho</span><h2>Cuidado próximo.<br>Do jeitinho que pet merece.</h2><p>Uma casa de ração em Saquarema para ajudar você a cuidar bem de quem faz parte da família. Aqui você encontra alimentos, saúde e diversão para o seu pet, com atendimento atencioso e prático.</p>
+        <div class="review-card"><div class="review-top"><strong>O que dizem da loja</strong><span class="rating">★★★★★ 4,8</span></div><blockquote>“Loja linda, organizada, preço bom e o atendimento é Top!”</blockquote><small>Avaliação compartilhada no Google</small></div>
+      </div>
+    </div></section>
+
     <section class="section catalog" id="catalogo">
       <div class="wrap">
         <div class="section-head"><div><span class="section-kicker">Escolha com carinho</span><h2>Um mundo de cuidados<br>para o seu pet</h2></div><p>Encontre o que procura e monte seu pedido. A equipe confirma preço e disponibilidade pelo WhatsApp.</p></div>
@@ -255,13 +282,6 @@ footer{padding:44px 0 24px;border-top:1px solid #eff3142e;background:#041316}
       <div class="delivery-points"><div class="delivery-point"><span>🚚</span><div>Entrega grátis<small>Em pedidos acima de R$ 50</small></div></div><div class="delivery-point"><span>📍</span><div>Saquarema e Bacaxá<small>Consulte a cobertura para seu endereço</small></div></div><div class="delivery-point"><span>📅</span><div>Entregas de segunda a sábado<small>Domingos e feriados não realizamos entregas</small></div></div></div>
     </div></div></section>
 
-    <section class="about" id="sobre"><div class="wrap about-grid">
-      <div class="about-image"><img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=1000&q=85" alt="Pessoa cuidando com carinho de um cachorro" loading="lazy"><div class="about-tag">Cantinho dos Animais<small>Uma loja feita para quem ama pets</small></div></div>
-      <div class="about-copy"><span class="section-kicker">Mais que uma loja, um cantinho</span><h2>Cuidado próximo.<br>Do jeitinho que pet merece.</h2><p>Uma casa de ração em Saquarema para ajudar você a cuidar bem de quem faz parte da família. Aqui você encontra alimentos, saúde e diversão para o seu pet, com atendimento atencioso e prático.</p>
-        <div class="review-card"><div class="review-top"><strong>O que dizem da loja</strong><span class="rating">★★★★★ 4,8</span></div><blockquote>“Loja linda, organizada, preço bom e o atendimento é Top!”</blockquote><small>Avaliação compartilhada no Google</small></div>
-      </div>
-    </div></section>
-
     <section class="visit" id="visite"><div class="wrap"><div class="section-head"><div><span class="section-kicker">Vem conhecer</span><h2>Estamos pertinho<br>de você</h2></div><p>Prefere escolher pessoalmente? Passe no Cantinho dos Animais ou fale com a equipe para combinar sua entrega.</p></div>
       <div class="visit-grid"><div class="visit-card"><span class="section-kicker">Cantinho dos Animais · Bazar Agro Pet</span><h3>Rua Estrada Latino Melo, Palmital</h3><p>Estr. Latino Melo Palmital, 9 — Rio da Areia<br>Saquarema — RJ · CEP 28990-000</p><a class="btn btn-secondary" href="https://maps.google.com/?q=Estr.+Latino+Melo+Palmital+9,+Saquarema,+RJ" target="_blank" rel="noopener">Abrir rota no Google Maps</a></div>
         <div class="map-box">
@@ -270,6 +290,15 @@ footer{padding:44px 0 24px;border-top:1px solid #eff3142e;background:#041316}
         </div>
       </div>
     </div></section>
+
+    <section class="closing-cta" aria-labelledby="closing-title">
+      <div class="wrap closing-cta-content">
+        <span class="section-kicker">O carinho começa por aqui</span>
+        <h2 id="closing-title">Seu próximo cuidado<br>está esperando.</h2>
+        <div class="closing-cta-actions"><a class="btn btn-primary" href="#catalogo">Escolher produtos <span>↓</span></a><a class="btn btn-secondary" href="https://wa.me/5522999409967?text=Oi%21%20Vim%20pelo%20site%20do%20Cantinho%20dos%20Animais." target="_blank" rel="noopener">Falar com a equipe ↗</a></div>
+      </div>
+      <div class="closing-cta-orbit" aria-hidden="true">🐾</div>
+    </section>
   </main>
 
   <footer><div class="wrap"><div class="footer-top"><div class="footer-brand"><span class="logo-round"><img src="assets/logo-cantinho.png" alt=""></span><div><strong>Cantinho dos Animais</strong><small>Bazar Agro Pet · Saquarema, RJ</small></div></div><nav class="footer-links" aria-label="Links do rodapé"><a href="#catalogo">Catálogo</a><a href="https://instagram.com/cantinhodosanimaisaqua/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/5522999409967" target="_blank" rel="noopener">WhatsApp</a><a href="#visite">Localização</a></nav></div><div class="footer-bottom"><span>© <span id="year"></span> Cantinho dos Animais · Bazar Agro Pet</span><span>Um site demonstrativo criado com carinho para a loja.</span></div></div></footer>
