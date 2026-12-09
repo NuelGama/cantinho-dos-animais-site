@@ -1,0 +1,11 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/includes/bootstrap.php';
+$user = require_login();
+$stmt = db()->prepare('SELECT id, public_token, delivery_method, subtotal, delivery_fee, total, status, created_at FROM orders WHERE user_id = ? ORDER BY created_at DESC LIMIT 50');
+$stmt->execute([$user['id']]); $orders = $stmt->fetchAll();
+$page_title = 'Minha conta | ' . setting('store_name', 'Cantinho dos Animais');
+require __DIR__ . '/includes/header.php';
+?>
+<section class="page-intro"><div class="container"><span class="section-kicker">Área do cliente</span><h1>Olá, <?= e(explode(' ', $user['name'])[0]) ?></h1><p>Consulte seus pedidos e dados de acesso.</p></div></section><section class="container account-layout"><aside class="account-menu"><a href="#pedidos">Meus pedidos</a><a href="<?= e(app_url('produtos.php')) ?>">Continuar comprando</a><a href="<?= e(whatsapp_link('Olá! Preciso de ajuda com minha conta.')) ?>" target="_blank" rel="noopener">Falar com a loja</a><form method="post" action="<?= e(app_url('sair.php')) ?>"><?= csrf_field() ?><button class="account-logout" type="submit">Sair da conta</button></form></aside><div class="account-content" id="pedidos"><h2>Histórico de pedidos</h2><?php if ($orders): ?><div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Data</th><th>Recebimento</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody><?php foreach ($orders as $order): ?><tr><td>#<?= (int) $order['id'] ?></td><td><?= e(format_date($order['created_at'])) ?></td><td><?= $order['delivery_method'] === 'delivery' ? 'Entrega' : 'Retirada' ?></td><td><?= $order['total'] === null ? 'A confirmar' : e(money($order['total'])) ?></td><td><span class="status-pill"><?= e(order_status_label($order['status'])) ?></span></td><td><a class="text-link" href="<?= e(app_url('pedido.php?token=' . $order['public_token'])) ?>">Ver pedido</a></td></tr><?php endforeach; ?></tbody></table></div><?php else: ?><div class="empty-products"><h3>Você ainda não tem pedidos</h3><p>Quando fizer um pedido com esta conta, ele aparecerá aqui.</p><a class="btn btn-green" href="<?= e(app_url('produtos.php')) ?>">Explorar catálogo</a></div><?php endif; ?></div></section>
+<?php require __DIR__ . '/includes/footer.php'; ?>

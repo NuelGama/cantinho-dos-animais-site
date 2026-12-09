@@ -1,2 +1,6 @@
 .vercel/
 node_modules/
+.env*
+config/database.local.php
+assets/uploads/*
+!assets/uploads/.htaccess
