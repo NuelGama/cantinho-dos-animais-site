@@ -75,6 +75,10 @@
     .wrap.nav{width:min(1180px,calc(100% - 44px));max-width:1180px;margin:11px auto}
     .nav{height:68px;margin:0;padding:0 19px;border:1px solid #eff31435;border-radius:99px;background:#091c20d9;box-shadow:inset 0 1px #ffffff09}
     .brand img{width:62px;height:62px}
+    .brand .logo-round,.footer-brand .logo-round{display:block;position:relative;flex:0 0 auto;overflow:hidden;border:2px solid var(--lime);border-radius:50%;background:#eff314}
+    .brand .logo-round{width:62px;height:62px;flex-basis:62px}
+    .footer-brand .logo-round{width:58px;height:58px;flex-basis:58px}
+    .logo-round img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(2);border:0;border-radius:0}
     .nav-links{gap:25px;font-size:13px}
     .bag-btn{height:46px;padding:0 16px;border-radius:14px}
     .map-box{display:block;min-height:360px;position:relative;overflow:hidden;background:#102e34;border:1px solid #eff3143b;border-radius:24px;isolation:isolate}
@@ -85,7 +89,7 @@
     .map-label small{display:block;margin-top:4px;font-size:11px;color:#bfd0cd}
     .map-label b{display:inline-block;margin-top:10px;color:var(--lime);font-size:11px;letter-spacing:.03em}
     @supports not (backdrop-filter:blur(1px)){header{background:#07191ef2}.map-label{background:#05181df5}}
-    @media(max-width:680px){.wrap.nav{width:calc(100% - 20px);margin:7px auto}.nav{height:60px;padding:0 10px;border-radius:19px}.brand img{width:42px;height:42px}.brand-copy{min-width:0}.brand-copy strong{font-size:12px}.nav-actions{gap:5px}.bag-btn{width:43px;height:42px;padding:0;justify-content:center}.map-box{min-height:300px;border-radius:20px}.map-label{left:12px;right:12px;bottom:12px;padding:13px 14px}}
+    @media(max-width:680px){.wrap.nav{width:calc(100% - 20px);margin:7px auto}.nav{height:60px;padding:0 10px;border-radius:19px}.brand .logo-round{width:42px;height:42px;flex-basis:42px}.brand img{width:42px;height:42px}.brand-copy{min-width:0}.brand-copy strong{font-size:12px}.nav-actions{gap:5px}.bag-btn{width:43px;height:42px;padding:0;justify-content:center}.map-box{min-height:300px;border-radius:20px}.map-label{left:12px;right:12px;bottom:12px;padding:13px 14px}}
   </style>
 </head>
 <body>
@@ -93,7 +97,7 @@
   <header>
     <div class="wrap nav">
       <a class="brand" href="#inicio" aria-label="Cantinho dos Animais, início">
-        <img src="assets/logo-cantinho.png" alt="Logo Cantinho dos Animais">
+      <span class="logo-round"><img src="assets/logo-cantinho.png" alt="Logo Cantinho dos Animais"></span>
         <span class="brand-copy"><strong>Cantinho dos Animais</strong><small>Bazar Agro Pet</small></span>
       </a>
       <nav class="nav-links" aria-label="Navegação principal"><a href="#catalogo">Catálogo</a><a href="#entrega">Entrega</a><a href="#sobre">Sobre a loja</a><a href="#visite">Como chegar</a></nav>
@@ -159,7 +163,7 @@
     </div></section>
   </main>
 
-  <footer><div class="wrap"><div class="footer-top"><div class="footer-brand"><img src="assets/logo-cantinho.png" alt=""><div><strong>Cantinho dos Animais</strong><small>Bazar Agro Pet · Saquarema, RJ</small></div></div><nav class="footer-links" aria-label="Links do rodapé"><a href="#catalogo">Catálogo</a><a href="https://instagram.com/cantinhodosanimaisaqua/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/5522999409967" target="_blank" rel="noopener">WhatsApp</a><a href="#visite">Localização</a></nav></div><div class="footer-bottom"><span>© <span id="year"></span> Cantinho dos Animais · Bazar Agro Pet</span><span>Um site demonstrativo criado com carinho para a loja.</span></div></div></footer>
+  <footer><div class="wrap"><div class="footer-top"><div class="footer-brand"><span class="logo-round"><img src="assets/logo-cantinho.png" alt=""></span><div><strong>Cantinho dos Animais</strong><small>Bazar Agro Pet · Saquarema, RJ</small></div></div><nav class="footer-links" aria-label="Links do rodapé"><a href="#catalogo">Catálogo</a><a href="https://instagram.com/cantinhodosanimaisaqua/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/5522999409967" target="_blank" rel="noopener">WhatsApp</a><a href="#visite">Localização</a></nav></div><div class="footer-bottom"><span>© <span id="year"></span> Cantinho dos Animais · Bazar Agro Pet</span><span>Um site demonstrativo criado com carinho para a loja.</span></div></div></footer>
 
   <a class="whatsapp-float" href="https://wa.me/5522999409967?text=Oi%21%20Vim%20pelo%20site%20do%20Cantinho%20dos%20Animais." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 11.8a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.3-4.8a8.4 8.4 0 1 1 16.2-3.9Z"/><path d="M8.8 8.2c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.3 0 .6.7 1.1 1.5 1.8 2.6 2.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.3.7-.2l1.7.8c.3.1.4.3.4.5-.1 1-.6 1.7-1.4 2.1-.7.3-1.5.5-2.4.2-1.1-.3-2.4-.9-3.8-2.2-1.2-1.1-2.1-2.4-2.3-3.4-.2-1 .3-2 .8-2.6Z"/></svg><span>Pedir pelo WhatsApp</span></a>
 
