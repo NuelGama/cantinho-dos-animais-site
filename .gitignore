@@ -4,3 +4,4 @@ node_modules/
 config/database.local.php
 assets/uploads/*
 !assets/uploads/.htaccess
+.vercel
