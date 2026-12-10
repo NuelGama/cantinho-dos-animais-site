@@ -2,6 +2,12 @@
 
 Aplicação em PHP 8+ e MySQL para Apache/XAMPP. Inclui catálogo, busca e categorias, sacola, pedidos com confirmação pelo WhatsApp, contas de clientes e painel administrativo.
 
+## Prévia publicada
+
+[Ver o site demonstrativo](https://cantinho-dos-animais-site.vercel.app/) · [Repositório público no GitHub](https://github.com/NuelGama/cantinho-dos-animais-site)
+
+A prévia inclui catálogo ilustrativo, busca, filtros, sacola e pedido pelo WhatsApp. Preços e disponibilidade são confirmados pela loja.
+
 ## Instalação local no XAMPP
 
 1. Copie a pasta do projeto para `C:\xampp\htdocs\cantinho-dos-animais` e inicie Apache e MySQL no XAMPP.
