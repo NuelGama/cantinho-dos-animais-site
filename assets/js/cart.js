@@ -1,5 +1,5 @@
 (() => {
-  const key = 'cantinho_cart_v1';
+  const key = 'pet_vida_cart_v1';
   try { if (document.body?.dataset.clearCart === 'true') localStorage.removeItem(key); } catch {}
   const money = value => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -54,7 +54,7 @@
       } else {
         list.innerHTML = cart.map(row => {
           const line = row.price === '' || !Number.isFinite(Number(row.price)) ? 'Preço a confirmar' : money(Number(row.price) * row.quantity);
-          return `<article class="cart-row" data-row-id="${Number(row.id)}"><img src="${escapeHtml(row.image || 'assets/logo-cantinho.png')}" alt=""><div class="cart-row-info"><h3>${escapeHtml(row.name)}</h3><small>${row.price === '' ? 'Valor confirmado pela loja' : money(Number(row.price)) + ' cada'}</small><div class="cart-qty"><button type="button" data-qty="-1" aria-label="Diminuir quantidade">−</button><span>${Number(row.quantity)}</span><button type="button" data-qty="1" aria-label="Aumentar quantidade">+</button></div></div><div class="cart-row-end"><strong class="cart-line-price">${line}</strong><button class="remove-cart" type="button" data-remove aria-label="Remover ${escapeHtml(row.name)}">×</button></div></article>`;
+          return `<article class="cart-row" data-row-id="${Number(row.id)}"><img src="${escapeHtml(row.image || 'assets/logo-pet-vida.png')}" alt=""><div class="cart-row-info"><h3>${escapeHtml(row.name)}</h3><small>${row.price === '' ? 'Valor confirmado pela loja' : money(Number(row.price)) + ' cada'}</small><div class="cart-qty"><button type="button" data-qty="-1" aria-label="Diminuir quantidade">−</button><span>${Number(row.quantity)}</span><button type="button" data-qty="1" aria-label="Aumentar quantidade">+</button></div></div><div class="cart-row-end"><strong class="cart-line-price">${line}</strong><button class="remove-cart" type="button" data-remove aria-label="Remover ${escapeHtml(row.name)}">×</button></div></article>`;
         }).join('');
       }
     }

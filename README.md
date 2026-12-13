@@ -1,22 +1,22 @@
-# Cantinho dos Animais — loja online
+# Pet Vida — loja online
 
 Aplicação em PHP 8+ e MySQL para Apache/XAMPP. Inclui catálogo, busca e categorias, sacola, pedidos com confirmação pelo WhatsApp, contas de clientes e painel administrativo.
 
 ## Prévia publicada
 
-[Ver o site demonstrativo](https://cantinho-dos-animais-site.vercel.app/) · [Repositório público no GitHub](https://github.com/NuelGama/cantinho-dos-animais-site)
+[Ver o site demonstrativo](#) · [Repositório público no GitHub](#)
 
 A prévia reproduz a página inicial da loja, navegação, localização, avaliações, atendimento e pedido pelo WhatsApp. O catálogo real, preços, estoque, contas e pedidos ficam na aplicação PHP/MySQL local.
 
 ## Instalação local no XAMPP
 
-1. Copie a pasta do projeto para `C:\xampp\htdocs\cantinho-dos-animais` e inicie Apache e MySQL no XAMPP.
-2. Abra o phpMyAdmin, importe `database/install.sql` e aguarde a criação do banco `cantinho_animais` e das tabelas.
+1. Copie a pasta do projeto para `C:\xampp\htdocs\pet-vida` e inicie Apache e MySQL no XAMPP.
+2. Abra o phpMyAdmin, importe `database/install.sql` e aguarde a criação do banco `pet_vida` e das tabelas.
 3. Copie `config/database.example.php` para `config/database.local.php` e informe ali os dados do MySQL local. Esse arquivo está no `.gitignore`.
-4. Em `http://localhost/cantinho-dos-animais/admin/setup.php`, crie o primeiro acesso administrativo. Essa configuração inicial só aceita conexões de localhost e fecha depois de criar o administrador.
-5. Entre no painel em `http://localhost/cantinho-dos-animais/admin/index.php`.
+4. Em `http://localhost/pet-vida/admin/setup.php`, crie o primeiro acesso administrativo. Essa configuração inicial só aceita conexões de localhost e fecha depois de criar o administrador.
+5. Entre no painel em `http://localhost/pet-vida/admin/index.php`.
 
-Ative as extensões `pdo_mysql`, `mbstring` e `fileinfo` do PHP. Se o limite padrão de upload do PHP estiver abaixo de 5 MB, ajuste `upload_max_filesize` para `6M` e `post_max_size` para `8M` no `php.ini` e reinicie o Apache. O usuário do MySQL precisa poder criar tabelas para a importação inicial e ler/gravar dados durante o uso. Para hospedar, use Apache/PHP 8+ com MySQL e HTTPS. Em hosts com variáveis de ambiente, configure `CANTINHO_DB_HOST`, `CANTINHO_DB_PORT`, `CANTINHO_DB_NAME`, `CANTINHO_DB_USER` e `CANTINHO_DB_PASSWORD` no painel do serviço; nunca faça commit das credenciais.
+Ative as extensões `pdo_mysql`, `mbstring` e `fileinfo` do PHP. Se o limite padrão de upload do PHP estiver abaixo de 5 MB, ajuste `upload_max_filesize` para `6M` e `post_max_size` para `8M` no `php.ini` e reinicie o Apache. O usuário do MySQL precisa poder criar tabelas para a importação inicial e ler/gravar dados durante o uso. Para hospedar, use Apache/PHP 8+ com MySQL e HTTPS. Em hosts com variáveis de ambiente, configure `PET_VIDA_DB_HOST`, `PET_VIDA_DB_PORT`, `PET_VIDA_DB_NAME`, `PET_VIDA_DB_USER` e `PET_VIDA_DB_PASSWORD` no painel do serviço; nunca faça commit das credenciais.
 
 ## Configuração e uso
 

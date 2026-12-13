@@ -1,7 +1,7 @@
-CREATE DATABASE IF NOT EXISTS cantinho_animais
+CREATE DATABASE IF NOT EXISTS pet_vida
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
-USE cantinho_animais;
+USE pet_vida;
 
 CREATE TABLE IF NOT EXISTS users (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -120,14 +120,14 @@ INSERT IGNORE INTO categories (name, slug, description, icon, sort_order) VALUES
 ('Acessórios', 'acessorios', 'Itens para o dia a dia e os passeios.', 'collar', 3),
 ('Brinquedos', 'brinquedos', 'Diversão e estímulo para cães e gatos.', 'toy', 4),
 ('Higiene e beleza', 'higiene-e-beleza', 'Produtos para a rotina de cuidado.', 'sparkle', 5),
-('Camas e conforto', 'camas-e-conforto', 'Um cantinho confortável para descansar.', 'bed', 6);
+('Camas e conforto', 'camas-e-conforto', 'Um petvida confortável para descansar.', 'bed', 6);
 
 INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
-('store_name', 'Cantinho dos Animais'),
+('store_name', 'Pet Vida'),
 ('store_subtitle', 'Casa de Ração · Bazar Agro Pet'),
-('address', 'Estr. Latino Melo Palmital, 9 - Rio da Areia, Saquarema - RJ, 28990-000'),
-('whatsapp', '5522999409967'),
-('instagram', 'https://www.instagram.com/cantinhodosanimaisaqua/'),
+('address', 'Saquarema, RJ'),
+('whatsapp', '5500000000000'),
+('instagram', 'https://www.instagram.com/'),
 ('google_rating', '4.8'),
 ('google_review_count', '99'),
 ('business_hours', ''),

@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 $site = settings();
 $canDeliver = !empty($site['service_delivery']);
 $canPickup = !empty($site['service_pickup']);
-$page_title = 'Minha sacola | ' . setting('store_name', 'Cantinho dos Animais');
+$page_title = 'Minha sacola | ' . setting('store_name', 'Pet Vida');
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="page-intro"><div class="container"><span class="section-kicker">Seu pedido</span><h1>Minha sacola</h1><p>Revise os itens e escolha entrega ou retirada.</p></div></section>

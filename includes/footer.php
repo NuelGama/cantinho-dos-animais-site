@@ -4,7 +4,7 @@
   <div class="container footer-main">
     <div class="footer-brand-column">
       <a class="brand footer-brand" href="<?= e(app_url('index.php')) ?>">
-        <span class="logo-round"><img src="<?= e(app_url('assets/logo-cantinho.png')) ?>" alt=""></span>
+        <span class="logo-round"><img src="<?= e(app_url('assets/logo-pet-vida.png')) ?>" alt=""></span>
         <span class="brand-copy"><strong><?= e($site['store_name']) ?></strong><small><?= e($site['store_subtitle']) ?></small></span>
       </a>
       <p>Cuidado, alimentação e carinho para quem faz parte da sua família.</p>
@@ -19,7 +19,7 @@
   </div>
   <div class="container footer-bottom"><span>© <?= date('Y') ?> <?= e($site['store_name']) ?> · Saquarema, RJ</span><span>Catálogo demonstrativo; valores e disponibilidade podem ser configurados pela loja.</span></div>
 </footer>
-<a class="whatsapp-float" href="<?= e(whatsapp_link()) ?>" target="_blank" rel="noopener" aria-label="Chamar o Cantinho dos Animais no WhatsApp"><?= icon_svg('whatsapp') ?><span>Fale com a loja</span></a>
+<a class="whatsapp-float" href="<?= e(whatsapp_link()) ?>" target="_blank" rel="noopener" aria-label="Chamar o Pet Vida no WhatsApp"><?= icon_svg('whatsapp') ?><span>Fale com a loja</span></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="<?= e(app_url('assets/js/store.js')) ?>" defer></script>
 <script src="<?= e(app_url('assets/js/cart.js')) ?>" defer></script>

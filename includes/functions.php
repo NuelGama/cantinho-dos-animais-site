@@ -86,11 +86,11 @@ function flash(string $key, ?string $message = null): ?string
 function default_settings(): array
 {
     return [
-        'store_name' => 'Cantinho dos Animais',
+        'store_name' => 'Pet Vida',
         'store_subtitle' => 'Casa de Ração · Bazar Agro Pet',
-        'address' => 'Estr. Latino Melo Palmital, 9 - Rio da Areia, Saquarema - RJ, 28990-000',
-        'whatsapp' => '5522999409967',
-        'instagram' => 'https://www.instagram.com/cantinhodosanimaisaqua/',
+        'address' => 'Saquarema, RJ',
+        'whatsapp' => '5500000000000',
+        'instagram' => 'https://www.instagram.com/',
         'google_rating' => '4.8',
         'google_review_count' => '99',
         'business_hours' => '',
@@ -133,7 +133,7 @@ function setting(string $key, ?string $fallback = null): ?string
 
 function whatsapp_link(string $message = ''): string
 {
-    $number = preg_replace('/\D+/', '', setting('whatsapp', '5522999409967') ?? '5522999409967');
+    $number = preg_replace('/\D+/', '', setting('whatsapp', '5500000000000') ?? '5500000000000');
     return 'https://wa.me/' . $number . ($message !== '' ? '?text=' . rawurlencode($message) : '');
 }
 
@@ -167,7 +167,7 @@ function product_image(?string $path): string
     if ($path && preg_match('~^(https://|/|assets/uploads/[a-zA-Z0-9._-]+$)~', $path)) {
         return $path;
     }
-    return 'assets/logo-cantinho.png';
+    return 'assets/logo-pet-vida.png';
 }
 
 function upload_image(string $field, ?string $current = null): ?string

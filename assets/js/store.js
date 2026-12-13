@@ -16,8 +16,8 @@
     if (!toast) return;
     toast.textContent = message;
     toast.classList.add('show');
-    clearTimeout(window.__cantinhoToastTimer);
-    window.__cantinhoToastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    clearTimeout(window.__petvidaToastTimer);
+    window.__petvidaToastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
   };
   const searchForms = document.querySelectorAll('.nav-search, .catalog-search');
   searchForms.forEach(form => {

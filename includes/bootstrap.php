@@ -4,7 +4,7 @@ declare(strict_types=1);
 date_default_timezone_set('America/Sao_Paulo');
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_name('cantinho_session');
+    session_name('pet_vida_session');
     session_set_cookie_params([
         'httponly' => true,
         'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',

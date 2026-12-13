@@ -21,10 +21,10 @@ try {
     $stmt = $pdo->prepare($sql); $stmt->execute($params); $products = $stmt->fetchAll();
 } catch (Throwable) {}
 $heading = $selectedCategory['name'] ?? 'Catálogo de produtos';
-$page_title = $heading . ' | ' . setting('store_name', 'Cantinho dos Animais');
+$page_title = $heading . ' | ' . setting('store_name', 'Pet Vida');
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="page-intro"><div class="container"><span class="section-kicker">Cantinho dos Animais</span><h1><?= e($heading) ?></h1><p>Consulte valores e disponibilidade atualizados com a nossa equipe.</p></div></section>
+<section class="page-intro"><div class="container"><span class="section-kicker">Pet Vida</span><h1><?= e($heading) ?></h1><p>Consulte valores e disponibilidade atualizados com a nossa equipe.</p></div></section>
 <section class="section catalog-section"><div class="container">
   <form class="catalog-search" action="<?= e(app_url('produtos.php')) ?>" method="get"><label class="field"><span>Buscar no catálogo</span><input type="search" name="q" value="<?= e($query) ?>" placeholder="Ex.: ração, brinquedo, shampoo" data-live-search></label><button class="btn btn-green" type="submit">Buscar</button></form>
   <div class="filter-chips"><a class="filter-chip <?= !$selectedCategory ? 'active' : '' ?>" href="<?= e(app_url('produtos.php' . ($query !== '' ? '?q=' . rawurlencode($query) : ''))) ?>">Todos</a><?php foreach ($categories as $category): ?><a class="filter-chip <?= (int) ($selectedCategory['id'] ?? 0) === (int) $category['id'] ? 'active' : '' ?>" href="<?= e(app_url('categoria/' . $category['slug'])) ?>"><?= e($category['name']) ?></a><?php endforeach; ?></div>

@@ -19,8 +19,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $error = 'E-mail ou senha não conferem.';
     } catch (Throwable) { $error = 'Não foi possível validar o acesso. Tente novamente.'; }
 }
-$page_title = 'Entrar | ' . setting('store_name', 'Cantinho dos Animais');
+$page_title = 'Entrar | ' . setting('store_name', 'Pet Vida');
 require __DIR__ . '/includes/header.php';
 ?>
-<form class="form-card" method="post" action="<?= e(app_url('login.php')) ?>"><?= csrf_field() ?><h1>Entrar na sua conta</h1><p>Acesse seu histórico de pedidos do Cantinho dos Animais.</p><?php if ($error): ?><div class="error-list" role="alert"><?= e($error) ?></div><?php endif; ?><div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required maxlength="190" autocomplete="email" value="<?= e($_POST['email'] ?? '') ?>"></div><div class="field"><label for="password">Senha</label><input id="password" name="password" type="password" required autocomplete="current-password"></div><button class="btn btn-gold" type="submit">Entrar</button><p class="form-note">Ainda não tem conta? <a class="text-link" href="<?= e(app_url('cadastro.php')) ?>">Cadastre-se</a>.</p></form>
+<form class="form-card" method="post" action="<?= e(app_url('login.php')) ?>"><?= csrf_field() ?><h1>Entrar na sua conta</h1><p>Acesse seu histórico de pedidos do Pet Vida.</p><?php if ($error): ?><div class="error-list" role="alert"><?= e($error) ?></div><?php endif; ?><div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required maxlength="190" autocomplete="email" value="<?= e($_POST['email'] ?? '') ?>"></div><div class="field"><label for="password">Senha</label><input id="password" name="password" type="password" required autocomplete="current-password"></div><button class="btn btn-gold" type="submit">Entrar</button><p class="form-note">Ainda não tem conta? <a class="text-link" href="<?= e(app_url('cadastro.php')) ?>">Cadastre-se</a>.</p></form>
 <?php require __DIR__ . '/includes/footer.php'; ?>

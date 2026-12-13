@@ -11,7 +11,7 @@ $dbReady = database_ready();
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173e2e">
   <meta name="description" content="<?= e($page_description ?? 'Rações, medicamentos, acessórios e cuidados para o seu pet em Saquarema e Bacaxá.') ?>">
-  <link rel="icon" type="image/png" href="<?= e(app_url('assets/logo-cantinho.png')) ?>">
+  <link rel="icon" type="image/png" href="<?= e(app_url('assets/logo-pet-vida.png')) ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -27,17 +27,17 @@ $dbReady = database_ready();
       <span><?= icon_svg('clock') ?><?= e($site['business_hours'] ?: 'Consulte o horário pelo WhatsApp') ?></span>
     </div>
     <div class="topbar-social">
-      <a href="<?= e($site['instagram']) ?>" target="_blank" rel="noopener" aria-label="Instagram do Cantinho dos Animais">
+      <a href="<?= e($site['instagram']) ?>" target="_blank" rel="noopener" aria-label="Instagram do Pet Vida">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
       </a>
-      <a href="<?= e(whatsapp_link()) ?>" target="_blank" rel="noopener" aria-label="WhatsApp do Cantinho dos Animais"><?= icon_svg('whatsapp') ?></a>
+      <a href="<?= e(whatsapp_link()) ?>" target="_blank" rel="noopener" aria-label="WhatsApp do Pet Vida"><?= icon_svg('whatsapp') ?></a>
     </div>
   </div>
 </div>
 <header class="site-header">
   <div class="container nav-shell">
-    <a class="brand" href="<?= e(app_url('index.php')) ?>" aria-label="Cantinho dos Animais, início">
-      <span class="logo-round"><img src="<?= e(app_url('assets/logo-cantinho.png')) ?>" alt=""></span>
+    <a class="brand" href="<?= e(app_url('index.php')) ?>" aria-label="Pet Vida, início">
+      <span class="logo-round"><img src="<?= e(app_url('assets/logo-pet-vida.png')) ?>" alt=""></span>
       <span class="brand-copy"><strong><?= e($site['store_name']) ?></strong><small><?= e($site['store_subtitle']) ?></small></span>
     </a>
     <button class="mobile-menu-button" type="button" id="mobile-menu-button" aria-label="Abrir menu" aria-expanded="false"><?= icon_svg('menu') ?></button>

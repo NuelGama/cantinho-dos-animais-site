@@ -15,7 +15,7 @@ function db(): PDO
     $config = require $configFile;
     foreach (['host', 'database', 'username'] as $key) {
         if (empty($config[$key])) {
-            throw new RuntimeException('Configure CANTINHO_DB_HOST, CANTINHO_DB_NAME e CANTINHO_DB_USER ou preencha config/database.local.php.');
+            throw new RuntimeException('Configure PET_VIDA_DB_HOST, PET_VIDA_DB_NAME e PET_VIDA_DB_USER ou preencha config/database.local.php.');
         }
     }
 

@@ -6,7 +6,7 @@ $product = null;
 try { $stmt = db()->prepare('SELECT p.*, c.name AS category_name FROM products p LEFT JOIN categories c ON c.id = p.category_id WHERE p.slug = ? AND p.active = 1 LIMIT 1'); $stmt->execute([$slug]); $product = $stmt->fetch() ?: null; } catch (Throwable) {}
 if (!$product) { http_response_code(404); $page_title = 'Produto não encontrado'; require __DIR__ . '/includes/header.php'; echo '<section class="empty-products container"><h1>Produto não encontrado</h1><p>Este item pode não estar disponível no momento.</p><a class="btn btn-green" href="' . e(app_url('produtos.php')) . '">Voltar ao catálogo</a></section>'; require __DIR__ . '/includes/footer.php'; exit; }
 $price = $product['promo_price'] ?? $product['price'];
-$page_title = $product['name'] . ' | ' . setting('store_name', 'Cantinho dos Animais');
+$page_title = $product['name'] . ' | ' . setting('store_name', 'Pet Vida');
 $page_description = $product['short_description'] ?: 'Consulte disponibilidade pelo WhatsApp.';
 require __DIR__ . '/includes/header.php';
 ?>

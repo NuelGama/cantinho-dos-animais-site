@@ -25,7 +25,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         } catch (Throwable) { $errors[] = 'Não foi possível criar o acesso. Verifique se o e-mail já está cadastrado e tente novamente.'; }
     }
 }
-$page_title = 'Criar acesso administrativo | Cantinho dos Animais';
+$page_title = 'Criar acesso administrativo | Pet Vida';
 require dirname(__DIR__) . '/includes/header.php';
 ?>
 <form class="form-card" method="post" action="<?= e(app_url('admin/setup.php')) ?>"><?= csrf_field() ?><h1>Configuração inicial</h1><p>Crie o primeiro acesso administrativo da loja. Esta tela será desativada depois da criação.</p><?php if ($errors): ?><div class="error-list"><?php foreach ($errors as $error): ?><div><?= e($error) ?></div><?php endforeach; ?></div><?php endif; ?><div class="field"><label for="name">Nome</label><input id="name" name="name" required maxlength="120" autocomplete="name" value="<?= e($_POST['name'] ?? '') ?>"></div><div class="field"><label for="email">E-mail administrativo</label><input id="email" name="email" type="email" required maxlength="190" autocomplete="email" value="<?= e($_POST['email'] ?? '') ?>"></div><div class="field"><label for="password">Senha (mínimo 12 caracteres)</label><input id="password" name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></div><button class="btn btn-gold" type="submit">Criar acesso</button></form>

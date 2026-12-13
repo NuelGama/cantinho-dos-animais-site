@@ -5,11 +5,11 @@ $token = preg_replace('/[^a-f0-9]/', '', (string) ($_GET['token'] ?? ''));
 $order = $items = null;
 try { $stmt = db()->prepare('SELECT * FROM orders WHERE public_token = ? LIMIT 1'); $stmt->execute([$token]); $order = $stmt->fetch() ?: null; if ($order) { $itemsStmt = db()->prepare('SELECT product_name, quantity, unit_price, line_total FROM order_items WHERE order_id = ? ORDER BY id'); $itemsStmt->execute([$order['id']]); $items = $itemsStmt->fetchAll(); } } catch (Throwable) {}
 if (!$order) { http_response_code(404); $page_title = 'Pedido não encontrado'; require __DIR__ . '/includes/header.php'; echo '<section class="empty-products container"><h1>Pedido não encontrado</h1><a class="btn btn-green" href="' . e(app_url('index.php')) . '">Voltar ao início</a></section>'; require __DIR__ . '/includes/footer.php'; exit; }
-$message = "Olá! Fiz o pedido #{$order['id']} pelo site do Cantinho dos Animais.\n";
+$message = "Olá! Fiz o pedido #{$order['id']} pelo site do Pet Vida.\n";
 foreach ($items as $item) $message .= $item['quantity'] . 'x ' . $item['product_name'] . "\n";
 $message .= 'Recebimento: ' . ($order['delivery_method'] === 'delivery' ? 'Entrega - ' . $order['delivery_address'] . ', ' . $order['delivery_neighborhood'] : 'Retirada na loja') . "\n";
 $message .= 'Total: ' . ($order['total'] === null ? 'a confirmar com a loja' : money($order['total']));
-$page_title = 'Pedido #' . $order['id'] . ' | Cantinho dos Animais';
+$page_title = 'Pedido #' . $order['id'] . ' | Pet Vida';
 $clearCart = true;
 require __DIR__ . '/includes/header.php';
 ?>

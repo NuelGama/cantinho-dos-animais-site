@@ -23,7 +23,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         } catch (PDOException) { $errors[] = 'Não foi possível criar a conta. Esse e-mail pode já estar cadastrado.'; }
     }
 }
-$page_title = 'Criar conta | ' . setting('store_name', 'Cantinho dos Animais');
+$page_title = 'Criar conta | ' . setting('store_name', 'Pet Vida');
 require __DIR__ . '/includes/header.php';
 ?>
 <form class="form-card" method="post" action="<?= e(app_url('cadastro.php')) ?>"><?= csrf_field() ?><h1>Criar sua conta</h1><p>Acompanhe seus pedidos e facilite suas próximas compras.</p><?php if ($errors): ?><div class="error-list"><?php foreach ($errors as $error): ?><div><?= e($error) ?></div><?php endforeach; ?></div><?php endif; ?><div class="field"><label for="name">Nome completo</label><input id="name" name="name" required maxlength="120" autocomplete="name" value="<?= e($_POST['name'] ?? '') ?>"></div><div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required maxlength="190" autocomplete="email" value="<?= e($_POST['email'] ?? '') ?>"></div><div class="field"><label for="phone">WhatsApp (opcional)</label><input id="phone" name="phone" maxlength="30" autocomplete="tel" value="<?= e($_POST['phone'] ?? '') ?>"></div><div class="field"><label for="password">Senha</label><input id="password" name="password" type="password" required minlength="10" maxlength="200" autocomplete="new-password"></div><button class="btn btn-gold" type="submit">Criar conta</button><p class="form-note">Já tem uma conta? <a class="text-link" href="<?= e(app_url('login.php')) ?>">Entre por aqui</a>.</p></form>
