@@ -4,7 +4,7 @@ Aplicação em PHP 8+ e MySQL para Apache/XAMPP. Inclui catálogo, busca e categ
 
 ## Prévia publicada
 
-[pet-vida.vercel.app](https://pet-vida-git-main-emanuelf716s-projects.vercel.app)
+[pet-vida-nuelgama.vercel.app](https://pet-vida-nuelgama.vercel.app)
 
 A prévia reproduz a página inicial da loja, navegação, localização, avaliações, atendimento e pedido pelo WhatsApp. O catálogo real, preços, estoque, contas e pedidos ficam na aplicação PHP/MySQL local.
 
